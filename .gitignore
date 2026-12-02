@@ -1,0 +1,26 @@
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Database containing user information
+flight_fare.db
+*.db
+
+# Secret credentials
+.env
+.env.*
+
+# Private monitoring script containing credentials
+run_monitor.bat
+
+# Editor files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

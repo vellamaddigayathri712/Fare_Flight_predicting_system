@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fare Drop Alerts</title>
+</head>
+<body>
+    <h1>Flight Fare Drop Detection</h1>
+
+    <form method="POST">
+        <label>Source:</label>
+        <input type="text" name="source" required><br><br>
+
+        <label>Destination:</label>
+        <input type="text" name="destination" required><br><br>
+
+        <label>Airline:</label>
+        <input type="text" name="airline" required><br><br>
+
+        <label>Previous Fare (Rs.):</label>
+        <input type="number" name="previous_fare"
+               min="1" step="0.01" required><br><br>
+
+        <label>Current Fare (Rs.):</label>
+        <input type="number" name="current_fare"
+               min="0" step="0.01" required><br><br>
+
+        <button type="submit">Check Fare Drop</button>
+    </form>
+
+    {% if message %}
+        <h3>{{ message }}</h3>
+    {% endif %}
+
+    {% if drop_percentage is not none %}
+        <p>Fare reduction: {{ drop_percentage }}%</p>
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+</body>
+</html>

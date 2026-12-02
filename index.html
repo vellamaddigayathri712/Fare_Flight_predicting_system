@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Fare Prediction Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>✈ Flight Fare Prediction Platform</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+            <a href="/history">Prediction History</a>
+            <a href="/alerts">Fare Alerts</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            {% if session.get('user_name') %}
+                <h2>Welcome, {{ session.get('user_name') }}!</h2>
+            {% else %}
+                <h2>Welcome to Flight Fare Prediction</h2>
+            {% endif %}
+
+            <p>
+                Predict flight ticket prices and make smarter
+                booking decisions with machine learning.
+            </p>
+        </div>
+
+        {% if saved_message %}
+            <div class="card">
+                <p>{{ saved_message }}</p>
+            </div>
+        {% endif %}
+
+        <div class="card">
+
+            <h2>Predict Your Flight Fare</h2>
+
+            <p>Enter your flight details below.</p>
+
+            <form method="POST">
+
+                <label>Airline</label>
+
+                <select name="airline" required>
+                    <option value="IndiGo">IndiGo</option>
+                    <option value="Air India">Air India</option>
+                    <option value="Jet Airways">Jet Airways</option>
+                    <option value="SpiceJet">SpiceJet</option>
+                    <option value="GoAir">GoAir</option>
+                    <option value="Vistara">Vistara</option>
+                    <option value="Air Asia">Air Asia</option>
+                    <option value="Multiple carriers">Multiple carriers</option>
+                </select>
+
+                <label>Source</label>
+
+                <select name="source" required>
+                    <option value="Banglore">Banglore</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Mumbai">Mumbai</option>
+                </select>
+
+                <label>Destination</label>
+
+                <select name="destination" required>
+                    <option value="New Delhi">New Delhi</option>
+                    <option value="Banglore">Banglore</option>
+                    <option value="Cochin">Cochin</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                </select>
+
+                <label>Number of Stops</label>
+
+                <select name="stops" required>
+                    <option value="non-stop">Non-stop</option>
+                    <option value="1 stop">1 Stop</option>
+                    <option value="2 stops">2 Stops</option>
+                    <option value="3 stops">3 Stops</option>
+                    <option value="4 stops">4 Stops</option>
+                </select>
+
+                <button type="submit">
+                    Predict Flight Fare
+                </button>
+
+            </form>
+
+            {% if predicted_price is not none %}
+
+                <div class="result">
+                    <h2>Predicted Flight Fare</h2>
+                    <h1>₹ {{ predicted_price }}</h1>
+                    <p>Estimated fare based on your selected details.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="card">
+
+            <h2>Platform Features</h2>
+
+            <ul>
+                <li>Machine Learning Fare Prediction</li>
+                <li>Prediction History</li>
+                <li>Fare Drop Detection</li>
+                <li>Email Notifications</li>
+                <li>Automatic Sample Fare Monitoring</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Flight Fare Prediction Platform | Machine Learning Project</p>
+    </footer>
+
+</body>
+</html>
